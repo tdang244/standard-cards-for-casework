@@ -1,0 +1,43 @@
+{
+ "unit_id": "10",
+ "client": 10,
+ "split": "fixture",
+ "comment": "Hand-made labels for Client 10 (held out: pilot and prompt example), following the teammate's revised card. Used only by test_pipeline.py.",
+ "spans": [
+  {"note_idx": 1, "quote": "sets up clinic appointment", "cue": 1, "strength": "borderline", "shows": "setting a next appointment"},
+  {"note_idx": 2, "quote": "after the clinic visit set up last time", "cue": 2, "strength": "borderline", "shows": "following up on the appointment arranged in Note 1"},
+  {"note_idx": 3, "quote": "set up a pickup request for basic items", "cue": 1, "strength": "clear", "shows": "setting a next step for clothing"},
+  {"note_idx": 3, "quote": "Case Manager and [NAME] complete an application for [ORG] clothing closet services", "cue": 5, "strength": "borderline", "shows": "planning with the client"},
+  {"note_idx": 3, "quote": "Case Manager sets up next contact for Monday at 130pm at [ADDRESS].", "cue": 1, "strength": "clear", "shows": "setting a next appointment"},
+  {"note_idx": 4, "quote": "confirm the clothing closet pickup request was in queue", "cue": 2, "strength": "clear", "shows": "following up on the request set up in Note 3"},
+  {"note_idx": 4, "quote": "Case manager set up a plan for client to print the screenshot at the office later this week.", "cue": 6, "strength": "clear", "shows": "saying who does what"},
+  {"note_idx": 8, "quote": "set up a checklist in the text thread", "cue": 1, "strength": "clear", "shows": "setting next steps for the missing application documents"},
+  {"note_idx": 8, "quote": "Client planned to return tomorrow with the missing stubs", "cue": 6, "strength": "clear", "shows": "saying who does what"},
+  {"note_idx": 10, "quote": "went over shelter options and updated [ORG] notes", "cue": 4, "strength": "borderline", "shows": "adapting support after the client reported a new housing crisis"},
+  {"note_idx": 11, "quote": "set up a housing intake call with [ORG] for Wednesday at 130pm", "cue": 1, "strength": "clear", "shows": "arranging a next appointment"}
+ ],
+ "loops": [
+  {"loop_id": "L1", "item": "the clinic appointment", "type": "appointment", "opened_note": 1, "opened_quote": "sets up clinic appointment",
+   "recorded": "a clinic appointment set up", "unknown": "what the clinic found",
+   "question": "What did the clinic visit change about the plan for the client's health?",
+   "events": [{"note_idx": 2, "quote": "after the clinic visit set up last time", "stage": "outcome", "link": "explicit", "recorded": "the client reporting back after the clinic visit"}]},
+  {"loop_id": "L2", "item": "the clothing closet pickup request", "type": "request", "opened_note": 3, "opened_quote": "set up a pickup request for basic items",
+   "recorded": "a pickup request for basic items", "unknown": "whether the items were picked up",
+   "question": "Where does the clothing closet pickup request stand across these notes?",
+   "events": [
+    {"note_idx": 4, "quote": "confirm the clothing closet pickup request was in queue", "stage": "status", "link": "explicit", "recorded": "the pickup request as in queue"},
+    {"note_idx": 6, "quote": "Provided clothing from closet.", "stage": "done", "link": "unclear", "recorded": "clothing provided from the closet"}]},
+  {"loop_id": "L3", "item": "the laundry voucher application", "type": "application", "opened_note": 3, "opened_quote": "Also submits a laundry voucher application through [ORG].",
+   "recorded": "a laundry voucher application submitted", "unknown": "whether it was approved or received",
+   "question": "Which of the earlier applications, such as the laundry voucher, are still active?",
+   "events": [{"note_idx": 4, "quote": "Laundry voucher status still pending in [ORG] and will be monitored", "stage": "status", "link": "explicit", "recorded": "the laundry voucher as still pending"}]},
+  {"loop_id": "L4", "item": "the emergency rental assistance application", "type": "application", "opened_note": 8, "opened_quote": "Client asked for help finishing [ORG] emergency rental assistance application.",
+   "recorded": "missing documents for the emergency rental assistance application", "unknown": "whether the application was completed",
+   "question": "As housing needs change across these notes, which earlier applications or referrals are still active?",
+   "events": []},
+  {"loop_id": "L5", "item": "the housing intake call", "type": "appointment", "opened_note": 11, "opened_quote": "set up a housing intake call with [ORG] for Wednesday at 130pm",
+   "recorded": "a housing intake call set for Wednesday at 130pm", "unknown": "whether the call took place",
+   "question": "What came of the housing intake call set up in Note 11?",
+   "events": []}
+ ]
+}

@@ -1,0 +1,27 @@
+Example 2
+Notes:
+[0] Client [NAME] called on 11/08/2025. Unsheltered, reporting DV safety concerns. Case manager went over safety planning and helped set up ONE $25 [ORG] motel voucher for tonight.
+[1] Case Manager meets with client [NAME] in person to check in after last nights motel stay. Client [NAME] says "I cant go back there," and Case Manager goes over DV safety plan again and options for staying away from the partner. Housing is discussed and Case Manager helps set up a Coordinated Assessment intake request with [ORG]. Case Manager also helps client start a [ORG] benefits application and begins replacement ID steps (birth certificate request and TX ID checklist) so housing referrals can move forward.
+[2] Case Manager met with client [NAME] in the office regarding ongoing DV safety concerns, client is in an acute mental health episode today. Case Manager went over a DV screening from documents emailed in and referred [NAME] through [ORG]. Case Manager gave a bus pass, a basic phone, and one under-$20 gift card.
+[3] Client [NAME] emailed about getting to a medical visit while unsheltered. Case Manager informed [NAME] bus directions and set up a ride through [ORG].
+[4] Client [NAME] called on 11/15/2025. Stable in current unit, asked about next housing option. Case Manager went over listings at [ORG] and helped set up an intake request. Email from client confirmed submission, confirmation number [ORDERID].
+[5] [NAME] came in requesting help replacing his ID documents for housing applications. Case Manager went over what was needed for a Texas ID, including birth certificate and Social Security card. [NAME] was helped to log into the state portal and start a replacement birth certificate request, then printed the confirmation page for his records. Case Manager called [ORG] to confirm walk-in hours for ID assistance and wrote down the address for [NAME]. A housing search was also started with [NAME], and a showing was set up with [NAME] at [ORG] for Wednesday at 130pm.
+[6] Case Manager went to [NAME]'s home to finish his Texas ID paperwork. Helped [NAME] pull up the birth certificate order confirmation number and saved it for his records. Client was given a bus pass for the trip to [ORG] for ID assistance.
+[7] Client [NAME] called from home reporting escalating anxiety and hearing voices, and sounded disorganized. This writer went over safety steps and helped set up a three-way call to the 988 Lifeline, and [NAME] agreed to have [ORG] mobile crisis come out. Gave [NAME] a $25 [ORG] food voucher code for same-day grocery pickup.
+[8] called client at his home number to check in, no answer. Case Manager went over relapse warning signs and coping steps on the last call, client is still engaged in TX at [ORG]. Asked client to call back to set up next phone check-in. ONE $10 [ORG] GIFT CARD.
+[9] Client [NAME] came in for a check-in after missed phone contact last week. He reports he is still attending TX groups at [ORG] and has rides lined up most days. Case Manager went over his current bus route and helped set up a standing pick-up plan for days he cant get a ride. Case Manager also coordinated with [ORG] to confirm his next group day and time. ONE 7-DAY BUS PASS PROVIDED. Next appointment set for Thursday at 130pm.
+
+Card:
+Looked for: setting next steps, following up on earlier work, trying again after no contact, adapting plans when circumstances change, planning with the client, and saying who does what
+Seen:
+- Note 1: "helps set up a Coordinated Assessment intake request with [ORG]" may show setting a next step on housing
+- Note 5: "a showing was set up with [NAME] at [ORG] for Wednesday at 130pm" may show setting a next appointment
+- Note 6: "went to [NAME]'s home to finish his Texas ID paperwork" may show following up on the ID request started in Note 5
+- Note 9: "came in for a check-in after missed phone contact last week" may show picking up again after the no-answer call in Note 8
+- Note 9: "Next appointment set for Thursday at 130pm" may show setting a next appointment
+Can't tell:
+- Note 4: records an intake request for [ORG] listings; no note says whether it is the Coordinated Assessment request from Note 1, or what came of either
+- Note 5: records a housing showing for Wednesday at 130pm; no later note says whether it took place
+- Note 6: records the birth certificate order and ID paperwork; no later note says whether the Texas ID was received
+- Note 7: records that the client agreed to a mobile crisis visit; no later note says whether it happened
+To talk about: Across these notes, which of the housing and ID steps have no later update?

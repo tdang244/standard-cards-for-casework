@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# data is shared separately
+synthetic_notes.csv
+*.jsonl
+runs/
+results/
+results_test/
+logs/
+candidates/
+data_pipeline/*/labels*/
+data_pipeline/*/gold*/
+data_pipeline/test/keys/
+# upload bundles and per-run data built by the tacc_prepare.sh scripts
+Qwen3-*/tacc_upload*/
+Qwen3-*/*/data/

@@ -1,0 +1,2 @@
+# on top of ../baseline/requirements.txt (torch, transformers 4.57.6, accelerate 1.10.0), in the same venv
+peft>=0.13,<0.18

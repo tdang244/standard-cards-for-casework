@@ -1,0 +1,27 @@
+Example 3
+Notes:
+[0] Case Manager went to client's apartment for scheduled outreach. [NAME] answered, cooperative. Ongoing childcare and work search. [NAME] said "I need daycare so I can start working." Case Manager helped complete online childcare subsidy application for [ORG]. Went over required documents and upload steps. Case Manager called [ORG] workforce line with [NAME] present, confirmed next job readiness orientation date. Client reported still engaged in TX, no issues today.
+[1] Client [NAME] found in community. Helped complete childcare application form, gave diapers. Client in transitional housing, acute episode noted.
+[2] Case Manager emailed client [NAME] about state ID replacement referral. No response.
+[3] Client [NAME] calls about ongoing job search. Case Manager helps complete ROI and [ORG] application form by phone, provides referral to [ORG] workforce services.
+[4] Case Manager called client [NAME] to check in on ongoing employment search. [NAME] reported he is still submitting applications and has not heard back. Case Manager helped him narrow down two job leads and went over what documents he has ready. Client stated he has a state ID but no printed resume. Case Manager referred him to [ORG] workforce services for resume printing and job coaching, and provided the walk-in hours and phone number. Case Manager entered the employment referral in the [ORG] system and confirmed it shows as active. Client asked about interview clothing, and Case Manager arranged for him to pick up clothing from [ORG] closet during business hours. ONE $25 [ORG] GIFT CARD AND CLOTHING PROVIDED. ~[NAME]
+[5] Case Manager met with client [NAME] in the office after getting documents by email from [NAME]. Client is still without stable housing and is waiting on openings through [ORG]. Case Manager went over the email attachments and confirmed the state ID replacement form is still incomplete. Client declined moving forward with the ID replacement today and was reluctant to sign the release for [ORG]. Case Manager set an office appointment for Thursday at 1030am to revisit housing steps and paperwork.
+[6] Client [NAME] meets this case manager at his apartment for follow up. [NAME] says his SNAP card still has not arrived and he is short on groceries. This case manager calls [ORG] to check mailing address and replacement status, and provides the client the confirmation number to track it. [NAME] also reports missing a primary care visit due to copay concerns. This case manager helps complete a state ID replacement request but client declines to submit the fee waiver today. Next appointment is set for Thursday at 1030am.
+[7] Case Manager met [NAME]. Transitional housing stable.
+[8] Client [NAME] did not answer scheduled phone meeting. Case Manager called twice to go over state ID paperwork and bus pass request, no contact made.
+[9] Spoke by phone with collateral contact [NAME] while client is at home. Ongoing need is state ID replacement, and [NAME] said client still has no current photo ID. This writer went over the steps for the state ID packet and helped confirm what documents are on hand (birth certificate and SS card). Case Manager informed [NAME] that a Release of Information is needed before [ORG] can speak with this writer about ID status. ONE $25 [ORG] gift card was arranged for pickup to cover the ID fee.
+
+Card:
+Looked for: setting next steps, following up on earlier work, trying again after no contact, adapting plans when circumstances change, planning with the client, and saying who does what
+Seen:
+- Note 0: "called [ORG] workforce line with [NAME] present, confirmed next job readiness orientation date" may show setting a next step on work
+- Note 5: "confirmed the state ID replacement form is still incomplete" may show following up on the ID request
+- Note 5: "set an office appointment for Thursday at 1030am to revisit housing steps and paperwork" may show setting a next appointment
+- Note 8: "called twice to go over state ID paperwork and bus pass request, no contact made" may show trying again after the missed phone meeting
+- Note 9: "client still has no current photo ID" may show following up on the ID request
+Can't tell:
+- Note 4: records an employment referral entered and showing active; no later note says what came of it
+- Note 6: records a next appointment for Thursday at 1030am, the same day and time as the one set in Note 5; no later note says whether it took place
+- Note 9: records a $25 gift card arranged for pickup to cover the ID fee; it does not say whether it was picked up or the fee paid
+- Note 9: records a call with a collateral contact; since the missed meeting in Note 8, no note shows the client being reached
+To talk about: Where does the state ID replacement stand across these notes?

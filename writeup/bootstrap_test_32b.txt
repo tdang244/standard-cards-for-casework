@@ -1,0 +1,55 @@
+
+prompted: 32B minus 8B, 40 cases, 95% bootstrap interval (5000 resamples)
+  Crises raised (sum)                         +0.0  [-3.0, +3.0]
+  Seen: quote supported (%)                   +2.6  [-2.2, +7.5]
+  Seen: cue agrees (%)                        +2.8  [-6.8, +12.3]
+  Can't tell: real open item (%)             +17.9  [+7.6, +28.1]  *
+  Question about open item (/40)              -9.0  [-17.0, -1.0]  *
+  Overlap w/ key: Seen lines cited (%)        +2.9  [-3.8, +9.9]
+
+lora_v2: 32B minus 8B, 40 cases, 95% bootstrap interval (5000 resamples)
+  Crises raised (sum)                         -2.0  [-7.0, +3.0]
+  Seen: quote supported (%)                   +0.5  [-8.4, +8.6]
+  Seen: cue agrees (%)                        +9.3  [+0.4, +18.2]  *
+  Can't tell: real open item (%)             +21.9  [+11.6, +32.8]  *
+  Question about open item (/40)              +8.0  [+0.0, +16.0]
+  Overlap w/ key: Seen lines cited (%)        -1.7  [-9.1, +5.7]
+
+extract: 32B minus 8B, 40 cases, 95% bootstrap interval (5000 resamples)
+  Crises raised (sum)                         +4.0  [+0.0, +9.0]
+  Seen: quote supported (%)                   +5.3  [-3.0, +14.1]
+  Seen: cue agrees (%)                        +5.4  [-2.1, +14.5]
+  Can't tell: real open item (%)              -2.2  [-16.3, +13.1]
+  Question about open item (/40)              -4.0  [-11.0, +3.0]
+  Overlap w/ key: Seen lines cited (%)       +10.9  [+2.8, +19.1]  *
+
+32B DPO minus 8B DPO (40 cases, 5000 resamples, seed 0)
+  Rule mistakes per card                      -0.40 [-0.85,+0.00]
+  Cards with any rule mistake (%)            -15.00 [-35.00,+5.00]
+  Seen quote backed (%)                       +4.20 [-2.25,+10.60]
+  Cue named matches (%)                       +6.28 [-1.18,+14.24]
+  Can't tell real open item (%)               +1.86 [-7.86,+11.56]
+  Can't tell items per card                   +0.92 [+0.75,+1.10] *
+  Key's Can't tell items also raised (%)     +10.61 [+1.56,+19.51] *
+  Crises raised (of 23)                       +4.00 [-1.00,+9.00]
+  Question about open item (%)               +15.00 [+0.00,+32.50]
+32B DPO minus 32B LoRA v2 (40 cases, 5000 resamples, seed 0)
+  Rule mistakes per card                      -0.55 [-0.88,-0.25] *
+  Cards with any rule mistake (%)            -37.50 [-52.50,-20.00] *
+  Seen quote backed (%)                       +5.26 [-0.86,+11.92]
+  Cue named matches (%)                       +3.94 [-2.69,+10.81]
+  Can't tell real open item (%)               -0.82 [-10.43,+8.72]
+  Can't tell items per card                   +0.23 [+0.10,+0.35] *
+  Key's Can't tell items also raised (%)      +2.27 [-5.38,+10.22]
+  Crises raised (of 23)                       +6.00 [+1.00,+12.00] *
+  Question about open item (%)               +10.00 [+0.00,+22.50]
+32B DPO minus 32B prompted (40 cases, 5000 resamples, seed 0)
+  Rule mistakes per card                      -2.27 [-2.83,-1.75] *
+  Cards with any rule mistake (%)            -60.00 [-77.50,-42.50] *
+  Seen quote backed (%)                       +5.17 [-2.20,+12.68]
+  Cue named matches (%)                      +22.44 [+13.67,+30.96] *
+  Can't tell real open item (%)               -8.35 [-18.35,+1.66]
+  Can't tell items per card                   -1.20 [-1.58,-0.88] *
+  Key's Can't tell items also raised (%)      -7.58 [-16.67,+1.49]
+  Crises raised (of 23)                       +6.00 [-1.00,+13.00]
+  Question about open item (%)               +50.00 [+35.00,+65.00] *

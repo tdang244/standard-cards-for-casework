@@ -1,0 +1,55 @@
+{
+  "$comment": "What the drafter returns for one unit (a chunk of a training client, or one dev/test case). Codebook v1.0 sections 3-5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spans", "loops"],
+  "properties": {
+    "spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["note_idx", "quote", "cue", "strength", "shows"],
+        "properties": {
+          "note_idx": {"type": "integer"},
+          "quote": {"type": "string", "description": "exact words from that note, under 20 words"},
+          "cue": {"type": "integer", "minimum": 1, "maximum": 6},
+          "strength": {"type": "string", "enum": ["clear", "borderline"]},
+          "shows": {"type": "string", "description": "what it may show, to follow the words 'may show', e.g. 'following up on the pickup request set up in Note 3'"}
+        }
+      }
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "type", "opened_note", "opened_quote", "recorded", "unknown", "question", "events"],
+        "properties": {
+          "item": {"type": "string", "description": "short name of the item, e.g. 'the clothing closet pickup request'"},
+          "type": {"type": "string", "enum": ["appointment", "referral", "application", "document", "request", "call_back", "client_step", "crisis_response", "other"]},
+          "opened_note": {"type": "integer"},
+          "opened_quote": {"type": "string"},
+          "recorded": {"type": "string", "description": "to follow 'records', e.g. 'a pickup request for basic items'"},
+          "unknown": {"type": "string", "description": "to follow 'the notes do not say', e.g. 'whether the items were picked up'"},
+          "question": {"type": "string", "description": "one open question about this item in this case"},
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["note_idx", "quote", "stage", "link", "recorded"],
+              "properties": {
+                "note_idx": {"type": "integer"},
+                "quote": {"type": "string"},
+                "stage": {"type": "string", "enum": ["status", "done", "outcome"]},
+                "link": {"type": "string", "enum": ["explicit", "unclear"]},
+                "recorded": {"type": "string", "description": "to follow 'records', e.g. 'clothing provided from the closet'"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

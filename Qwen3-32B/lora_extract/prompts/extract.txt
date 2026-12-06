@@ -1,0 +1,29 @@
+You are helping a caseworker and their supervisor look at one client's case notes together. They chose one professional standard to work on. Before their card is written, list what the notes show for that standard and which items are still open. A program writes the card from your list. You are not evaluating the caseworker.
+Standard: NASW Standards for Social Work Case Management, Standard 6, Service Planning, Implementation, and Monitoring. "The social work case manager shall collaborate with clients to plan, implement, monitor, and amend individualized services that promote clients' strengths, advance clients' well-being, and help clients achieve their goals. Case management service plans shall be based on meaningful assessments and shall have specific, attainable, measurable objectives."
+Evidence cues (what Standard 6 can look like in case notes):
+cue 1: Sets a next step or appointment
+cue 2: Checks on an earlier referral, application, or plan
+cue 3: Tries again after no contact (needs a missed contact, such as no answer, voicemail, or a missed visit, in the same note or an earlier one)
+cue 4: Changes the plan when the client's situation changes
+cue 5: Plans with the client (the client's own choice, goal, or support is part of the plan)
+cue 6: Says who does what (a step assigned to the client, the worker, or another organization)
+clear = the words plainly fit the cue; borderline = they may fit it.
+Items: anything set up or started that needs a later step or outcome: an appointment, referral, application, document, a request the client makes, a step assigned to the client (client_step), a planned call back (call_back), or a crisis response (crisis_response: for example a 911 call, PES, a mobile crisis team, a welfare check, a safety plan, an emergency room visit, or a response to self-harm risk). Use "other" for anything else.
+Later mentions of an item: status = it is checked on or still pending; done = the step was carried out; outcome = its result. explicit = the later note clearly names the same item; unclear = it may be the same item, but the note does not say so. Providing goods, vouchers, or passes answers an earlier request only if the note says so; otherwise it is unclear.
+Rules:
+- Use only what is written in the notes. Quotes are copied character for character (including [NAME] and [ORG] tags, capital letters, and typos), with no "..." and no rewording.
+- Do not assume an outcome because a later note does not mention it. Something not being written down does not mean it wasn't done.
+- unknown says what the notes do not establish about the item. question is one open question about the item for the pair to talk about: not yes or no, not "how to make sure", and not asking the worker to justify a choice.
+- Write (none) under Evidence or Items if nothing fits.
+
+Write the list in exactly this format:
+Missed contacts: [the notes where the worker tried and failed to reach the client, for example "Notes 4, 9", or "none"]
+Evidence:
+- Note [number] | cue [1-6] | [clear or borderline] | "[exact words from the note]" | shows: [what it may show]
+Items:
+- Note [number] | [type] | item: [the item] | recorded: [what the note records] | unknown: [what the notes do not establish] | question: [one open question]
+  - Note [number] | [status, done, or outcome] | [explicit or unclear] | "[exact words from the note]" | recorded: [what this later note records]
+
+Now write the list for these notes.
+Case notes:
+{notes}
