@@ -31,7 +31,6 @@ given with the report (see "Data" below). Everything here is code, prompts, rubr
 | `Qwen3-32B/` | The same methods for Qwen3-32B on Vista (`baseline/`, `lora_v2/`, `lora_dpo/`, `lora_extract/`). Start with `Qwen3-32B/README.md`; it lists what differs from 8B. |
 | `writeup/` | Combined score tables (`scores_dev_all.md`, `scores_test_all.md`: Qwen3-8B runs; `scores_*_8b_vs_32b.md`, `bootstrap_test_32b.txt`, `qwen3_32b_test_protocol.md`: the Qwen3-32B runs), the paired-bootstrap script (`bootstrap_diffs.py`) and analysis scripts. |
 | `sample_data/` | Five examples each from train, dev and test (markdown). |
-| `build_notes_df.ipynb` | Builds `synthetic_notes.csv` from the raw notes. |
 
 ## Setup
 
@@ -53,7 +52,7 @@ Python 3.9+ on the laptop; the pipeline scripts use only the standard library.
 The scripts expect this layout (it is not included):
 
 ```
-synthetic_notes.csv            one row per note (id, folder_id = client, note_idx, text, ...)
+synthetic_notes.csv            one row per note (id, folder_id = client, note_idx, text, ...); built from the raw synthetic notes
 data_pipeline/{train,dev,test}/...  labels, cases and card files the pipeline writes
 Qwen3-*/lora*/data/            train.jsonl, dev.jsonl built by each folder's tacc_prepare.sh
 ```
