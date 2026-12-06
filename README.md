@@ -117,8 +117,3 @@ Offline unit tests (need the data present): `python3 Qwen3-8B/baseline/test_rule
 
 The prompted-baseline files `v2_adjusted.txt` and `v3_three_examples.txt` contain a few worked examples with note
 text from training clients.
-
-## Caveat
-
-The same model family (Claude) drafts, reviews and settles the labels, so test scores measure agreement with a
-Claude-made reference, not a human gold standard. The report gives the audit of the labels.

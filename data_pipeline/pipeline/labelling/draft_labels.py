@@ -42,7 +42,7 @@ CLAUDE = str(Path.home() / ".local" / "bin" / "claude") if (Path.home() / ".loca
 
 def build_template() -> str:
     codebook = (DATA_PIPELINE / "codebook_standard6.md").read_text(encoding="utf-8")
-    example = json.loads((PIPELINE / "fixtures" / "client10_labels.json").read_text())
+    example = json.loads((PIPELINE / "prompt_example" / "client10_labels.json").read_text())
     ex = {"spans": example["spans"], "loops": [{k: v for k, v in lp.items() if k != "loop_id"} for lp in example["loops"]]}
     notes10 = load_notes()[10]
     t = (PIPELINE / "prompts" / "draft_prompt.md").read_text(encoding="utf-8")

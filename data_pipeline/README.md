@@ -20,7 +20,8 @@ confused with LoRA v2.
 ## Scripts, by group
 
 All scripts are in `pipeline/`. `common.py` (paths, cue names, helpers) and `schema.json` are shared; the prompts the
-labelling steps send to Claude are in `pipeline/prompts/`. Run a script from anywhere, for example
+labelling steps send to Claude are in `pipeline/prompts/`, and the one worked example of labels (client 10) that goes
+into those prompts is in `pipeline/prompt_example/`. Run a script from anywhere, for example
 `python pipeline/labelling/draft_labels.py --split train ...`.
 
 | Folder | Scripts | What they do |

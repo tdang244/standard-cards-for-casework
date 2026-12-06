@@ -22,7 +22,7 @@ from rule_checker import check_card, hard_violations
 
 NOTES = load_notes()
 N10 = NOTES[10]
-L10 = json.loads((PIPELINE / "fixtures" / "client10_labels.json").read_text())
+L10 = json.loads((PIPELINE / "prompt_example" / "client10_labels.json").read_text())
 FAILS = []
 
 
