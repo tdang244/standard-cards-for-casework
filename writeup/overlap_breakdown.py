@@ -1,6 +1,7 @@
 import json,sys,re
 from collections import Counter
-sys.path.insert(0,'.')
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'data_pipeline' / 'pipeline' / 'scoring'))
 from score_vs_gold import *
 from score_vs_gold import DATA_PIPELINE,load_notes,read_jsonl,derive,load_missed,parse_card
 notes_all=load_notes()

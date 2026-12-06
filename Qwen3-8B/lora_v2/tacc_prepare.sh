@@ -10,14 +10,14 @@ ROOT="$(dirname "$HERE")"      # Qwen3-8B/
 REPO="$(dirname "$ROOT")"      # repository root (data_pipeline/, writeup/)
 OUT="$ROOT/tacc_upload_v2"
 cd "$REPO/data_pipeline/pipeline"
-python3 build_train.py --style 2                 # train/labels -> train/train_style2.jsonl
-python3 build_train.py --split dev --style 2     # dev/gold -> dev/dev_style2.jsonl
+python3 cards/build_train.py --style 2                 # train/labels -> train/train_style2.jsonl
+python3 cards/build_train.py --split dev --style 2     # dev/gold -> dev/dev_style2.jsonl
 mkdir -p "$HERE/data"
 cp "$REPO/data_pipeline/train/train_style2.jsonl" "$HERE/data/train.jsonl"
 cp "$REPO/data_pipeline/dev/dev_style2.jsonl" "$HERE/data/dev.jsonl"
 cp "$REPO/data_pipeline/dev/dev_cases.jsonl" "$ROOT/baseline/data/pilot_cases.jsonl" "$HERE/data/"
 # train.jsonl must hold no note of a test or dev client (dev.jsonl and dev_cases.jsonl are dev on purpose)
-python3 check_splits.py "$HERE/data/train.jsonl"
+python3 splits/check_splits.py "$HERE/data/train.jsonl"
 # the jobs use ../baseline/ from the first upload: it must still match this checkout
 for f in common.sh run_baseline.py card_parser.py rule_checker.py prompts/lora_v2.txt prompts/v2_adjusted.txt prompts/in_prompt_clients.json; do
   cmp -s "$ROOT/baseline/$f" "$ROOT/tacc_upload/baseline/$f" || { echo "baseline/$f changed since the first upload: upload tacc_upload/baseline again" >&2; exit 1; }

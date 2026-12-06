@@ -20,8 +20,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-PIPE = Path.cwd()
-sys.path.insert(0, str(PIPE))
+PIPE = Path(__file__).resolve().parents[1] / "data_pipeline" / "pipeline"
+sys.path.insert(0, str(PIPE / "scoring"))
 sys.path.insert(0, str(PIPE.parents[1] / "Qwen3-8B" / "baseline"))
 from score_vs_gold import DATA_PIPELINE, derive, load_missed, load_notes, parse_card, read_jsonl, score_case  # noqa: E402
 from rule_checker import check_card  # noqa: E402

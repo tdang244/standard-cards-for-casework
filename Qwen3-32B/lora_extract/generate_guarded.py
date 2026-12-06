@@ -14,7 +14,7 @@ under the same item) or passes its line limit (--max-evidence, --max-items). Stu
 before the third repeat, earlier repeats are dropped, and the model continues from there plus "Items:". Stuck in
 Items: the list ends before the third repeat. Single repeats are only dropped (dedupe), never cut after.
 Everything else is the model's own greedy output. predictions.jsonl has the same fields as run_baseline.py (the list
-is in "raw_output"), plus "guard": what the guard did. Then on the Mac: data_pipeline/pipeline/extract_to_cards.py.
+is in "raw_output"), plus "guard": what the guard did. Then on the Mac: data_pipeline/pipeline/cards/extract_to_cards.py.
 """
 
 from __future__ import annotations

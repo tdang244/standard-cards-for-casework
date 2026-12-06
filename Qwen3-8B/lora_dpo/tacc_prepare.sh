@@ -11,12 +11,12 @@ ROOT="$(dirname "$HERE")"      # Qwen3-8B/
 REPO="$(dirname "$ROOT")"      # repository root (data_pipeline/, writeup/)
 OUT="$ROOT/tacc_upload_dpo"
 cd "$REPO/data_pipeline/pipeline"
-python3 dpo_windows.py                            # train/labels -> train/dpo_windows.jsonl
+python3 cards/dpo_windows.py                            # train/labels -> train/dpo_windows.jsonl
 mkdir -p "$HERE/data"
 cp "$REPO/data_pipeline/train/dpo_windows.jsonl" "$HERE/data/"
-python3 check_splits.py "$HERE/data/dpo_windows.jsonl"   # no note of a dev or test client
+python3 splits/check_splits.py "$HERE/data/dpo_windows.jsonl"   # no note of a dev or test client
 # second upload: the pairs made by score_candidates.py --pairs --crisis-pairs (not rebuilt here)
-if [ -s "$HERE/data/pairs.jsonl" ]; then python3 check_splits.py "$HERE/data/pairs.jsonl"; fi
+if [ -s "$HERE/data/pairs.jsonl" ]; then python3 splits/check_splits.py "$HERE/data/pairs.jsonl"; fi
 # the job uses ../baseline/ from the first upload: it must still match this checkout
 for f in common.sh card_parser.py run_baseline.py rule_checker.py prompts/lora_v2.txt prompts/v2_adjusted.txt; do
   cmp -s "$ROOT/baseline/$f" "$ROOT/tacc_upload/baseline/$f" || { echo "baseline/$f changed since the first upload: upload tacc_upload/baseline again" >&2; exit 1; }

@@ -48,10 +48,10 @@ The laptop-side tools (`summarize_rules.py`, `make_cases.py`, reports) stay in `
 3. **Prompted baseline:** `sbatch baseline/run_baseline.slurm` with the dev cases, then the test cases.
 4. **LoRA v2:** `bash tacc_prepare.sh` on the laptop, upload, `sbatch train_lora.slurm`, `sbatch eval_lora.slurm runs/<job>/best`.
 5. **DPO:** `ADAPTER=../lora_v2/runs/<job>/best sbatch generate_candidates.slurm`, copy `candidates/` back, score them with
-   `MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/score_candidates.py --pairs --crisis-pairs`, upload `data/pairs.jsonl`,
+   `MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/scoring/score_candidates.py --pairs --crisis-pairs`, upload `data/pairs.jsonl`,
    then `ADAPTER=... sbatch train_dpo.slurm`.
 6. **Extract-then-render:** `lora_extract/`: `sbatch train_lora.slurm`, `sbatch eval_guarded.slurm`, then render the cards on the laptop with
-   `MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/extract_to_cards.py <results>/extract_guarded`.
+   `MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/cards/extract_to_cards.py <results>/extract_guarded`.
 7. **Score** exactly as for 8B (`../README.md`, "Scoring"): `summarize_rules.py` for the format rules and `score_vs_gold.py`
    for the content, on the same 40 test cases, so the 8B and 32B columns are comparable.
 
@@ -62,7 +62,7 @@ Only dev cases are uploaded by the `tacc_prepare.sh` scripts, which stop if a te
 
 The test cases are never part of the uploaded folders. For the final test run we followed the 8B procedure
 (`../Qwen3-8B/lora_extract/README.md`, "test set"): check `data_pipeline/test/MANIFEST.json` with
-`python data_pipeline/pipeline/make_manifest.py --verify`, copy `test_cases.jsonl` once into a throw-away `test_run/` folder
+`python data_pipeline/pipeline/splits/make_manifest.py --verify`, copy `test_cases.jsonl` once into a throw-away `test_run/` folder
 on Vista, run each model once (greedy decoding, no retry; `eval_lora.slurm`, `eval_guarded.slurm`), copy the predictions
 back, and delete `test_run/`. The checkpoints and the claim we tested were written down before the run
 (`../writeup/qwen3_32b_test_protocol.md`).

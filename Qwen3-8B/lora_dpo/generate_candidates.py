@@ -4,7 +4,7 @@
     python generate_candidates.py --adapter ../lora_v2/runs/3590629/best --local-files-only
     python generate_candidates.py --dry-run            # no GPU: counts and the first prompt's length
 
-Reads data/dpo_windows.jsonl (every window of the 30 training clients; made by data_pipeline/pipeline/dpo_windows.py).
+Reads data/dpo_windows.jsonl (every window of the 30 training clients; made by data_pipeline/pipeline/cards/dpo_windows.py).
 For each window it samples --num cards (temperature --temperature, top-p --top-p) in one generate call, with the
 Qwen3 chat template in non-thinking mode, the same way the cards were trained and evaluated. Appends one row per
 window to <output>/candidates.jsonl (candidates_<i>of<n>.jsonl with --shard): {"case_id", "client", "cards": [...], "n_new_tokens": [...], "hit_max": [...],

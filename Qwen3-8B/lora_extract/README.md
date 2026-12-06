@@ -5,7 +5,7 @@ cards. Its format is right, but crises and open items are still missed (v2 raise
 answer key cards; DPO's crisis pairs did not carry over to new clients). This model learns the judgment directly:
 it reads the 12 notes and writes the **item list** the cards are made from (the evidence quotes with their cues,
 the missed contacts, every item set up or started, with its later mentions). The card is then written from that
-list by `data_pipeline/pipeline/render_card.py`, the same code that wrote every training card from Claude's labels.
+list by `data_pipeline/pipeline/cards/render_card.py`, the same code that wrote every training card from Claude's labels.
 
 | | v2 (one pass) | extract (this folder) |
 |---|---|---|
@@ -14,7 +14,7 @@ list by `data_pipeline/pipeline/render_card.py`, the same code that wrote every 
 | Card written by | Qwen | `render_card.render`, card style 2 (as v2) |
 | Training | `train_lora.py`, r 16, lr 1e-4, 3 epochs, 8 per step | the same script and settings (66 steps) |
 
-The item-list format is in `data_pipeline/pipeline/extract_format.py` and the prompt in `prompts/extract.txt` (no worked
+The item-list format is in `data_pipeline/pipeline/cards/extract_format.py` and the prompt in `prompts/extract.txt` (no worked
 examples, like the v2 prompt). The model writes no loop states: code works them out from the later mentions, and
 applies the window rules (terminal note, a retry needs a missed contact) to the model's list just as to the labels.
 Quotes the model gets slightly wrong (spacing, capitals) are matched to the note; lines that still don't match the
@@ -57,9 +57,9 @@ one "same item?" line and two crisis lines. `extract_to_cards.py --style 1` writ
    ```
 6. **Write the cards and score them** (Mac, from `data_pipeline/pipeline`):
    ```bash
-   python3 extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract
-   python3 extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract --style 1
-   python3 score_vs_gold.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract_cards ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract_cards_style1 ../../Qwen3-8B/lora_v2/results/eval-3590751/tuned ../../Qwen3-8B/lora/results/eval-3589419/tuned ../../Qwen3-8B/lora/results/eval-3589419/base_v2 --out ../../Qwen3-8B/lora_extract/results/eval-<eval id>/gold_scores_vs_v2.md
+   python3 cards/extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract
+   python3 cards/extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract --style 1
+   python3 scoring/score_vs_gold.py ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract_cards ../../Qwen3-8B/lora_extract/results/eval-<eval id>/extract_cards_style1 ../../Qwen3-8B/lora_v2/results/eval-3590751/tuned ../../Qwen3-8B/lora/results/eval-3589419/tuned ../../Qwen3-8B/lora/results/eval-3589419/base_v2 --out ../../Qwen3-8B/lora_extract/results/eval-<eval id>/gold_scores_vs_v2.md
    cd ../../Qwen3-8B/baseline && python3 summarize_rules.py ../lora_extract/results/eval-<eval id>/extract_cards --cases ../../data_pipeline/dev/dev_cases.jsonl
    ```
    `extract_cards/parse_report.md` shows, per case, how many evidence lines, items and crisis items the model
@@ -79,8 +79,8 @@ training or dev target list.
 2. **TACC**, from `lora_extract/`: `sbatch eval_guarded.slurm runs/3597127/best` (about an hour).
 3. **Mac**: copy back `results/eval-<id>`, then from `data_pipeline/pipeline`:
    ```bash
-   python3 extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<id>/extract_guarded
-   python3 score_vs_gold.py ../../Qwen3-8B/lora_extract/results/eval-<id>/extract_cards ../../Qwen3-8B/lora_extract/results/eval-3597373/extract_cards ../../Qwen3-8B/lora_dpo/results/eval-3597033/tuned ../../Qwen3-8B/lora_v2/results/eval-3590751/tuned --out ../../Qwen3-8B/lora_extract/results/eval-<id>/gold_scores_vs_v2.md
+   python3 cards/extract_to_cards.py ../../Qwen3-8B/lora_extract/results/eval-<id>/extract_guarded
+   python3 scoring/score_vs_gold.py ../../Qwen3-8B/lora_extract/results/eval-<id>/extract_cards ../../Qwen3-8B/lora_extract/results/eval-3597373/extract_cards ../../Qwen3-8B/lora_dpo/results/eval-3597033/tuned ../../Qwen3-8B/lora_v2/results/eval-3590751/tuned --out ../../Qwen3-8B/lora_extract/results/eval-<id>/gold_scores_vs_v2.md
    ```
 
 Decision rule, fixed now: compare the style-2 cards with v2. The extract model goes to the final test only if
@@ -112,8 +112,8 @@ Commands: see "Steps for the test run" below.
    (about 2 hours for 40 cases). Then `rm -r test_run`.
 3. **Mac**, copy back into `lora_extract/results_test/` and score (from `data_pipeline/pipeline`):
    ```bash
-   python3 extract_to_cards.py ../../Qwen3-8B/lora_extract/results_test/eval-<id>/extract_guarded --split test
-   python3 extract_to_cards.py ../../Qwen3-8B/lora_extract/results_test/eval-<id>/extract_guarded --split test --style 1
+   python3 cards/extract_to_cards.py ../../Qwen3-8B/lora_extract/results_test/eval-<id>/extract_guarded --split test
+   python3 cards/extract_to_cards.py ../../Qwen3-8B/lora_extract/results_test/eval-<id>/extract_guarded --split test --style 1
    ```
 
 ## Test result (eval 3611805, 2026-11-24)

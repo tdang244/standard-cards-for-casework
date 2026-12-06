@@ -4,7 +4,7 @@
     python train_dpo.py --adapter ../lora_v2/runs/3590629/best --local-files-only
     python train_dpo.py --dry-run                     # no GPU: token lengths, number of steps
 
-Data: data/pairs.jsonl (made on the Mac by data_pipeline/pipeline/score_candidates.py --pairs --crisis-pairs), rows
+Data: data/pairs.jsonl (made on the Mac by data_pipeline/pipeline/scoring/score_candidates.py --pairs --crisis-pairs), rows
 {"case_id", "client", "prompt", "chosen", "rejected", "kind", "split", ...}. Each card is encoded exactly as in
 train_lora.py (Qwen3 chat template, non-thinking, card + <|im_end|>), and only the card tokens are scored.
 

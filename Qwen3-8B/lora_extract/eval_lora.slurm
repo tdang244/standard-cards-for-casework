@@ -11,7 +11,7 @@
 # Usage (from the lora_extract/ directory): sbatch eval_lora.slurm runs/<train job id>/best [CASES_FILE]
 #   CASES_FILE defaults to data/dev_cases.jsonl (the 20 dev cases).
 # Writes the model's item lists (prompt prompts/extract.txt, greedy, no retry) to results/eval-<job id>/extract/.
-# The cards are written from the lists on the Mac (data_pipeline/pipeline/extract_to_cards.py). If the job stops at its time
+# The cards are written from the lists on the Mac (data_pipeline/pipeline/cards/extract_to_cards.py). If the job stops at its time
 # limit, submit it again with the same output: cases already done are skipped (set OUT=results/eval-<old id>).
 
 set -euo pipefail

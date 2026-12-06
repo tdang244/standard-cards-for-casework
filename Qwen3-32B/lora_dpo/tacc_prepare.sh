@@ -12,12 +12,12 @@ REPO="$(dirname "$ROOT")"      # repository root (data_pipeline/, writeup/)
 OUT="$ROOT/tacc_upload_dpo"
 export MODEL_DIR=Qwen3-32B      # the shared pipeline scripts then read/write Qwen3-32B/
 cd "$REPO/data_pipeline/pipeline"
-python3 dpo_windows.py                            # train/labels -> train/dpo_windows.jsonl
+python3 cards/dpo_windows.py                            # train/labels -> train/dpo_windows.jsonl
 mkdir -p "$HERE/data"
 cp "$REPO/data_pipeline/train/dpo_windows.jsonl" "$HERE/data/"
-python3 check_splits.py "$HERE/data/dpo_windows.jsonl"   # no note of a dev or test client
+python3 splits/check_splits.py "$HERE/data/dpo_windows.jsonl"   # no note of a dev or test client
 # second upload: the pairs made by score_candidates.py --pairs --crisis-pairs (not rebuilt here)
-if [ -s "$HERE/data/pairs.jsonl" ]; then python3 check_splits.py "$HERE/data/pairs.jsonl"; fi
+if [ -s "$HERE/data/pairs.jsonl" ]; then python3 splits/check_splits.py "$HERE/data/pairs.jsonl"; fi
 cd "$ROOT"
 FILES=(
   baseline/common.sh

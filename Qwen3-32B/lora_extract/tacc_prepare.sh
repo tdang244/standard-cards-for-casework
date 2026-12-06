@@ -10,10 +10,10 @@ REPO="$(dirname "$ROOT")"      # repository root (data_pipeline/, writeup/)
 OUT="$ROOT/tacc_upload_extract"
 export MODEL_DIR=Qwen3-32B      # the shared pipeline scripts then read/write Qwen3-32B/
 cd "$REPO/data_pipeline/pipeline"
-python3 build_extract.py                          # train/labels, dev/gold -> lora_extract/data/{train,dev}.jsonl
+python3 cards/build_extract.py                          # train/labels, dev/gold -> lora_extract/data/{train,dev}.jsonl
 cp "$REPO/data_pipeline/dev/dev_cases.jsonl" "$HERE/data/"
 # train.jsonl must hold no note of a test or dev client (dev.jsonl and dev_cases.jsonl are dev on purpose)
-python3 check_splits.py "$HERE/data/train.jsonl"
+python3 splits/check_splits.py "$HERE/data/train.jsonl"
 cd "$ROOT"
 FILES=(
   baseline/common.sh

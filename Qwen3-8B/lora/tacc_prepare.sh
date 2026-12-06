@@ -13,13 +13,13 @@ ROOT="$(dirname "$HERE")"      # Qwen3-8B/
 REPO="$(dirname "$ROOT")"      # repository root (data_pipeline/, writeup/)
 OUT="$ROOT/tacc_upload"
 cd "$REPO/data_pipeline/pipeline"
-python3 build_train.py                 # train/labels -> train/train.jsonl, and baseline/prompts/lora_v2.txt
-python3 build_train.py --split dev     # dev/gold -> dev/dev.jsonl
+python3 cards/build_train.py                 # train/labels -> train/train.jsonl, and baseline/prompts/lora_v2.txt
+python3 cards/build_train.py --split dev     # dev/gold -> dev/dev.jsonl
 mkdir -p "$HERE/data"
 cp "$REPO/data_pipeline/train/train.jsonl" "$REPO/data_pipeline/dev/dev.jsonl" "$REPO/data_pipeline/dev/dev_cases.jsonl" "$HERE/data/"
 cp "$ROOT/baseline/data/pilot_cases.jsonl" "$HERE/data/"
 # train.jsonl must hold no note of a test or dev client (dev.jsonl and dev_cases.jsonl are dev on purpose)
-python3 check_splits.py "$HERE/data/train.jsonl"
+python3 splits/check_splits.py "$HERE/data/train.jsonl"
 cd "$ROOT"
 FILES=(
   baseline/common.sh baseline/run_baseline.py baseline/card_parser.py baseline/rule_checker.py

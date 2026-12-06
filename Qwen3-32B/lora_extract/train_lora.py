@@ -5,7 +5,7 @@
     python train_lora.py --output runs/r16 --local-files-only
 
 Data: data/train.jsonl and data/dev.jsonl, rows {"case_id", "client", "prompt", "card", ...} (made by
-data_pipeline/pipeline/build_train.py). Each row becomes one chat: user = prompt, assistant = card, rendered with the Qwen3
+data_pipeline/pipeline/cards/build_train.py). Each row becomes one chat: user = prompt, assistant = card, rendered with the Qwen3
 chat template in non-thinking mode, exactly as run_baseline.py asks at test time. Loss is on the card tokens only.
 The dev loss is computed after every epoch; the adapter with the lowest dev loss is saved to <output>/best and the
 last one to <output>/final. <output>/train_log.json has the losses and settings.

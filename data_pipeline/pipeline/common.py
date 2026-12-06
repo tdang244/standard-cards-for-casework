@@ -20,6 +20,9 @@ TRAIN, DEV, TEST = DATA_PIPELINE / "train", DATA_PIPELINE / "dev", DATA_PIPELINE
 SPLITS = DATA_PIPELINE / "splits.json"
 
 sys.path.insert(0, str(BASELINE))  # card_parser.py, rule_checker.py
+for _group in sorted(PIPELINE.iterdir()):  # scripts import each other across the group folders
+    if _group.is_dir() and not _group.name.startswith(("_", ".")) and str(_group) not in sys.path:
+        sys.path.append(str(_group))
 
 STANDARD = ("The social work case manager shall collaborate with clients to plan, implement, monitor, and amend "
             "individualized services that promote clients' strengths, advance clients' well-being, and help clients "

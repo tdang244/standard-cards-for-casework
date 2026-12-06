@@ -36,14 +36,16 @@ given with the report (see "Data" below). Everything here is code, prompts, rubr
 
 Python 3.9+ on the laptop; the pipeline scripts use only the standard library.
 
-- **Labelling** (`data_pipeline/pipeline/draft_labels.py`, `review_opus.py`, `adjudicate_opus.py`, `sweep_opus.py`,
-  `missed_contact.py`) calls Claude through the [Claude Code](https://claude.com/claude-code) CLI (`claude -p`):
+- **Labelling** (`data_pipeline/pipeline/labelling/draft_labels.py`, `review_opus.py`, `adjudicate_opus.py`, `missed_contact.py`,
+  and `label_repair/sweep_opus.py`) calls Claude through the [Claude Code](https://claude.com/claude-code) CLI (`claude -p`):
   Sonnet 5.5 drafts, Opus 5.5 reviews and breaks ties. Install the CLI and log in; no API key is stored here.
 - **Training and evaluation, Qwen3-8B** (TACC Lonestar6): `Qwen3-8B/baseline/requirements.txt` plus the folder's own
   `requirements.txt` (`torch`, `transformers==4.57.6`, `accelerate==1.10.0`, `peft`). Download Qwen3-8B once with
   `Qwen3-8B/baseline/download_model.py`.
 - **Training and evaluation, Qwen3-32B** (TACC Vista, ARM): `Qwen3-32B/baseline/vista_setup_env.sh` builds the environment;
   see `Qwen3-32B/README.md` for logging in and the order of work.
+- **TACC resource information is removed.** The allocation name, user names and scratch/work paths are stripped for
+  confidentiality and replaced by placeholders.
 - **Slurm scripts** have `#SBATCH --account=<YOUR_TACC_ALLOCATION>`; put your own allocation there. Paths such as
   `/scratch/<alloc>/<user>/...` in the READMEs are placeholders.
 
@@ -64,7 +66,7 @@ Qwen3-*/lora*/data/            train.jsonl, dev.jsonl built by each folder's tac
 - `sample_data/` has five examples each from train, dev and test (markdown).
 
 Test data is never uploaded to TACC by the `tacc_prepare.sh` scripts; they stop if a test file is present.
-`data_pipeline/test/MANIFEST.json` holds SHA-256 hashes of the test inputs, and `data_pipeline/pipeline/make_manifest.py --verify` checks them.
+`data_pipeline/test/MANIFEST.json` holds SHA-256 hashes of the test inputs, and `data_pipeline/pipeline/splits/make_manifest.py --verify` checks them.
 
 ## Reproducing the results
 
@@ -72,7 +74,7 @@ Each step lists the exact commands in the folder's README. The steps below are f
 `Qwen3-32B/README.md`, which uses the same steps. In order:
 
 1. **Labels and cards** (laptop, needs the data and the `claude` CLI): the command list is in `data_pipeline/README.md`
-   ("Commands"). `python build_train.py` writes the training, dev and test card files; `python check_splits.py
+   ("Commands"). `python cards/build_train.py` writes the training, dev and test card files; `python splits/check_splits.py
    <file>` confirms that no dev or test client is in the training data.
 2. **Baseline** (`Qwen3-8B/baseline/README.md`): `python run_baseline.py --prompts v2_adjusted ...` on a GPU node, then
    `python summarize_rules.py <results dir> --cases <cases file>`.
@@ -81,15 +83,15 @@ Each step lists the exact commands in the folder's README. The steps below are f
    Settings: r 16, alpha 32, all attention and MLP projections, lr 1e-4, 3 epochs, 8 examples per step, loss on
    the card only; the adapter with the lowest dev loss is kept.
 4. **DPO** (`Qwen3-8B/lora_dpo/README.md`): `sbatch generate_candidates.slurm` (6 sampled cards per window), score them with
-   `data_pipeline/pipeline/score_candidates.py`, build pairs, then `sbatch train_dpo.slurm`. DPO beta 0.1, SFT term weight 0.1,
+   `data_pipeline/pipeline/scoring/score_candidates.py`, build pairs, then `sbatch train_dpo.slurm`. DPO beta 0.1, SFT term weight 0.1,
    lr 1e-5, 3 epochs (60 steps); the job took about 34 minutes on one A100. The epoch with the lowest held-out DPO
    loss is kept.
 5. **Extract-then-render** (`Qwen3-8B/lora_extract/README.md`): same training script on item lists; `generate_guarded.py`
-   runs generation with the loop guard and `data_pipeline/pipeline/extract_to_cards.py` renders the cards.
+   runs generation with the loop guard and `data_pipeline/pipeline/cards/extract_to_cards.py` renders the cards.
 6. **Scoring** (laptop, from `data_pipeline/pipeline/`):
    ```bash
    python3 ../../Qwen3-8B/baseline/summarize_rules.py <results dir> --cases ../test/test_cases.jsonl   # format rules, no key
-   python3 score_vs_gold.py <dir1> <dir2> ... --split test --out ../../writeup/scores_test_all.md  # content vs key
+   python3 scoring/score_vs_gold.py <dir1> <dir2> ... --split test --out ../../writeup/scores_test_all.md  # content vs key
    ```
    The 95% intervals in the report: `python3 writeup/bootstrap_diffs.py <run A> <run B>` (B minus A, 5,000 paired resamples;
    each run folder holds `predictions.jsonl` and the `gold_scores.csv` that `score_vs_gold.py` writes).
@@ -98,19 +100,19 @@ Each step lists the exact commands in the folder's README. The steps below are f
    (`build_train.py`, `build_extract.py`, `score_candidates.py`, `extract_to_cards.py`, `score_vs_gold.py`).
 
 Offline unit tests (need the data present): `python3 Qwen3-8B/baseline/test_rule_checker.py`,
-`cd data_pipeline/pipeline && python3 test_codebook.py && python3 test_pipeline.py`.
+`cd data_pipeline/pipeline && python3 tests/test_codebook.py && python3 tests/test_pipeline.py`.
 
 ## Evaluation rubrics and judge prompts
 
 | What | Where |
 |---|---|
 | Labelling rules given to Claude at every step (the rubric) | `data_pipeline/codebook_standard6.md` |
-| Draft, review and tie-break (judge) prompts | `data_pipeline/pipeline/draft_prompt.md`, `review_prompt.md`, `adjudicate_prompt.md` |
-| Error-pattern sweep prompts | `data_pipeline/pipeline/sweep_patterns.md`, `sweep_patterns_r3.md` |
-| Automatic label checks | `data_pipeline/pipeline/auto_checks.py` |
+| Draft, review and tie-break (judge) prompts | `data_pipeline/pipeline/prompts/draft_prompt.md`, `review_prompt.md`, `adjudicate_prompt.md` |
+| Error-pattern sweep prompts | `data_pipeline/pipeline/prompts/sweep_patterns.md`, `sweep_patterns_r3.md` |
+| Automatic label checks | `data_pipeline/pipeline/labelling/auto_checks.py` |
 | Format rules for a card (no key needed) | `Qwen3-8B/baseline/rule_checker.py` (same file in `Qwen3-32B/baseline/`) |
-| Content scores against the answer key | `data_pipeline/pipeline/score_vs_gold.py` |
-| Human check of the test labels | `data_pipeline/test/sheets/HOW_TO_CHECK.md`, `check_sheets.py`, `triage_report.py`, `agreement.py` |
+| Content scores against the answer key | `data_pipeline/pipeline/scoring/score_vs_gold.py` |
+| Dev and test answer key (no human check) | `data_pipeline/pipeline/labelling/build_gold.py` |
 | Prompts for the models (prompted baseline, trained models, extract model) | `Qwen3-8B/baseline/prompts/`, `Qwen3-8B/lora_extract/prompts/extract.txt` (copies in `Qwen3-32B/`) |
 
 The prompted-baseline files `v2_adjusted.txt` and `v3_three_examples.txt` contain a few worked examples with note

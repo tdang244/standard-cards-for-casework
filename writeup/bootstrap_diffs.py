@@ -4,7 +4,7 @@
     python3 writeup/bootstrap_diffs.py <run A> <run B> [<run A2> <run B2> ...] [--split test] [--cases FILE]
 
 Each run is a folder with `predictions.jsonl` (the model's cards) and `gold_scores.csv`
-(written by data_pipeline/pipeline/score_vs_gold.py). The script prints B minus A for each measure and the
+(written by data_pipeline/pipeline/scoring/score_vs_gold.py). The script prints B minus A for each measure and the
 middle 95% of that difference over 5,000 resamples of the cases (the same resampled cases are used for both runs,
 so the comparison is paired). Rule mistakes are recomputed with Qwen3-8B/baseline/rule_checker.py, so the
 test cases file is needed (default: data_pipeline/<split>/<split>_cases.jsonl).

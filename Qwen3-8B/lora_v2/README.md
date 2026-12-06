@@ -14,8 +14,8 @@ are the same.
 | Seen quotes over 15 words | 71 of 519 | none |
 | Training cards | 115 | 113 |
 
-The rules are `style2_cant()` and `STYLE2_MAX_QUOTE` in `data_pipeline/pipeline/render_card.py`
-(`python build_train.py --style 2`). Crisis lines were already on 60% of the v1 training cards, so crisis windows
+The rules are `style2_cant()` and `STYLE2_MAX_QUOTE` in `data_pipeline/pipeline/cards/render_card.py`
+(`python cards/build_train.py --style 2`). Crisis lines were already on 60% of the v1 training cards, so crisis windows
 are not repeated.
 
 | File | What it does |
@@ -40,7 +40,7 @@ are not repeated.
    scp -r <user>@ls6.tacc.utexas.edu:/scratch/<alloc>/<user>/final_project_v2/lora_v2/results/eval-<eval job id> lora_v2/results/
    scp <user>@ls6.tacc.utexas.edu:/scratch/<alloc>/<user>/final_project_v2/lora_v2/runs/<train job id>/train_log.json lora_v2/runs/
    cd baseline && python3 summarize_rules.py ../lora_v2/results/eval-<eval job id>/tuned --cases ../../data_pipeline/dev/dev_cases.jsonl && cd ..
-   cd ../data_pipeline/pipeline && python3 score_vs_gold.py ../../Qwen3-8B/lora_v2/results/eval-<eval job id>/tuned ../../Qwen3-8B/lora/results/eval-3589419/tuned ../../Qwen3-8B/lora/results/eval-3589419/base_v2
+   cd ../data_pipeline/pipeline && python3 scoring/score_vs_gold.py ../../Qwen3-8B/lora_v2/results/eval-<eval job id>/tuned ../../Qwen3-8B/lora/results/eval-3589419/tuned ../../Qwen3-8B/lora/results/eval-3589419/base_v2
    ```
    `score_vs_gold.py` compares against the dev gold labels, the same answer key as for v1.
 

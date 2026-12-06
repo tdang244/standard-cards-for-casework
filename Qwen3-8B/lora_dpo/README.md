@@ -8,7 +8,7 @@ never uploaded.
 | Step | Where | Status |
 |---|---|---|
 | 1. Generate candidates: 6 cards for each of the 173 training windows | TACC, `generate_candidates.slurm` (about 1.5-2.5 h) | **this folder** |
-| 2. Score every card against its window's labels; check how many crisis windows have a card that raises the crisis | Mac, `data_pipeline/pipeline/score_candidates.py` | next |
+| 2. Score every card against its window's labels; check how many crisis windows have a card that raises the crisis | Mac, `data_pipeline/pipeline/scoring/score_candidates.py` | next |
 | 3. Build chosen/rejected pairs | Mac | next |
 | 4. DPO training from the v2 adapter (`train_dpo.py`) | TACC | next |
 | 5. Dev eval and scoring, against v2, v1 and the baseline | TACC, then Mac | next |
@@ -16,7 +16,7 @@ never uploaded.
 ## Step 1: generate candidates
 `data/dpo_windows.jsonl` has every 12-note window (stride 6) of the 30 training clients: 173 windows, 113 of them
 the v2 training cards (`in_sft`), with the same prompt the LoRA models were trained on
-(`data_pipeline/pipeline/dpo_windows.py`). The job loads Qwen3-8B with the v2 adapter merged and samples 6 cards per window
+(`data_pipeline/pipeline/cards/dpo_windows.py`). The job loads Qwen3-8B with the v2 adapter merged and samples 6 cards per window
 (temperature 0.8, top-p 0.95, up to 1,500 new tokens, Qwen3 non-thinking mode) into
 `candidates/v2/candidates.jsonl`, one row per window: `{"case_id", "client", "cards": [6 cards], "n_new_tokens",
 "hit_max", "seconds"}`.
@@ -48,9 +48,9 @@ The job samples from `../lora_v2/runs/3590629/best`; set `ADAPTER=...` to use an
 ## Steps 2 and 3: score the cards and build pairs (Mac)
 From `data_pipeline/pipeline`, after the candidates are copied back:
 ```bash
-python3 score_candidates.py                            # scores every card; prints Check 1
-python3 score_candidates.py --pairs                    # ... and writes lora_dpo/data/pairs.jsonl
-python3 score_candidates.py --pairs --label-fallback   # if few crisis windows have a good sample (see Check 1)
+python3 scoring/score_candidates.py                            # scores every card; prints Check 1
+python3 scoring/score_candidates.py --pairs                    # ... and writes lora_dpo/data/pairs.jsonl
+python3 scoring/score_candidates.py --pairs --label-fallback   # if few crisis windows have a good sample (see Check 1)
 ```
 Each card is scored against the labels of its own training window (never dev or test). The reward:
 
@@ -125,7 +125,7 @@ exploratory only. **The final test runs the DPO model once**, with the two untun
 
 ## Test answer key (decided 2026-11-22, after the test cards were generated)
 The test key is Claude's labels, made exactly as for dev (Sonnet draft, Opus review, Opus tie-break, sweeps):
-`sheets_to_gold.py --split test --from-review --claude-key`, cards by `build_train.py --split test` (card style 1).
+`labelling/build_gold.py --split test --claude-key`, cards by `build_train.py --split test` (card style 1).
 This keeps dev and test scored the same way. The labels were finished before any test card existed, and the model
 choice was already fixed, so the key cannot have been fitted to the results. The human check is done afterwards on
 the fixed random sample in `data_pipeline/test/sheets/` (rows drawn before scoring); its error rate is reported next to every

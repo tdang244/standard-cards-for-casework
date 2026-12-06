@@ -7,7 +7,7 @@ LoRA v2 adapter, so `ADAPTER` must always be given. See `../README.md` for the o
 ```
 bash tacc_prepare.sh                                         # laptop: data/dpo_windows.jsonl -> ../tacc_upload_dpo/
 ADAPTER=../lora_v2/runs/<job>/best sbatch generate_candidates.slurm   # resumable; -> candidates/v2/candidates.jsonl
-# laptop: MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/score_candidates.py --pairs --crisis-pairs
+# laptop: MODEL_DIR=Qwen3-32B python ../../data_pipeline/pipeline/scoring/score_candidates.py --pairs --crisis-pairs
 ADAPTER=../lora_v2/runs/<job>/best sbatch train_dpo.slurm    # -> runs/<job>/{best,final,epoch1..3}
 sbatch eval_lora.slurm runs/<job>/best [CASES]
 ```
