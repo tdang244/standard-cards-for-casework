@@ -30,7 +30,7 @@ given with the report (see "Data" below). Everything here is code, prompts, rubr
 | `Qwen3-8B/lora_extract/` | Extract-then-render: `train_lora.py`, `generate_guarded.py` (loop guard), `prompts/extract.txt`. |
 | `Qwen3-32B/` | The same methods for Qwen3-32B on Vista (`baseline/`, `lora_v2/`, `lora_dpo/`, `lora_extract/`). Start with `Qwen3-32B/README.md`; it lists what differs from 8B. |
 | `writeup/` | Combined score tables (`scores_dev_all.md`, `scores_test_all.md`: Qwen3-8B runs; `scores_*_8b_vs_32b.md`, `bootstrap_test_32b.txt`, `qwen3_32b_test_protocol.md`: the Qwen3-32B runs), the paired-bootstrap script (`bootstrap_diffs.py`) and analysis scripts. |
-| `sample_data/` | Five examples each from train, dev and test (markdown). |
+| `sample_data/` | Five examples each from train, dev and test (markdown), and `sample_test_dpo8b_vs_key.md`, `sample_test_dpo32b_vs_key.md`: five test cases with the answer key's card, the LoRA v2 + DPO card (Qwen3-8B, Qwen3-32B) and a line-by-line score. |
 
 ## Setup
 
@@ -63,7 +63,7 @@ Qwen3-*/lora*/data/            train.jsonl, dev.jsonl built by each folder's tac
   `prompt` is the instruction plus the notes, and `card` is the target card.
 - `*_cases.jsonl`: `{case_id, client, split, window, notes: [{note_idx, text}]}`.
 - Label files (`data_pipeline/<split>/labels` or `gold/<case>.json`) follow `data_pipeline/pipeline/schema.json`.
-- `sample_data/` has five examples each from train, dev and test (markdown).
+- `sample_data/` has five examples each from train, dev and test (markdown), plus five test cases that put the DPO card (8B and 32B) next to the answer key and show how each line is scored.
 
 Test data is never uploaded to TACC by the `tacc_prepare.sh` scripts; they stop if a test file is present.
 `data_pipeline/test/MANIFEST.json` holds SHA-256 hashes of the test inputs, and `data_pipeline/pipeline/splits/make_manifest.py --verify` checks them.
